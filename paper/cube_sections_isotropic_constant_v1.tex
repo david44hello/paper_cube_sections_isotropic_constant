@@ -1,0 +1,1263 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Central Cube Sections Nearly Parallel to Every Edge Satisfy the Sharp Slicing Conjecture Strictly in Every Positive Codimension},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Id}{I}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\hs}[1]{\left\|#1\right\|_{\mathrm F}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[The isotropic constant of cube sections]{Central Cube Sections Nearly Parallel to Every Edge Satisfy the Sharp Slicing Conjecture Strictly in Every Positive Codimension}
+\author{Dave Goel}
+\subjclass[2020]{Primary 52A23; Secondary 52A38, 52A40, 60E15}
+\keywords{slicing problem, isotropic constant, sections of the cube, volume of sections, covariance, Brascamp--Lieb inequality, log-concave measures, asymptotic expansion}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25670512}{December 26, 2026, 23:35 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/VCCXL.RXPQC}{mathpreprints.org/VCCXL.RXPQC}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+The sharp slicing conjecture for origin-symmetric convex bodies states that no such body has a larger isotropic constant than the cube, that is, $L_K\le1/\sqrt{12}$. We prove this, with strict inequality and an explicit gap, for every proper central section of the cube $[-1,1]^N$ that is nearly parallel to all edges, in the sense that the projection of each standard basis vector onto the normal space has squared length at most $0.006$. The codimension can grow proportionally to $N$.
+For a section $K$ of dimension $n$ and codimension $k\ge1$, let $m$ be the largest of these squared lengths and $\delta$ the sum of their squares. We prove $2n\log(1/(\sqrt{12}L_K))>k/500$ if $m\le0.006$. We also obtain the uniform expansion
+\[
+ 2n\log\frac1{\sqrt{12}L_K}
+ =k\Big(\log\frac6\pi-\frac35\Big)-\frac3{175}\delta+O(\sqrt m\,\delta)
+\]
+as $m$ tends to zero, however unequal the projection lengths are. The conjecture for all central sections of cubes, which is equivalent to the full conjecture, remains open.
+The proof estimates the volume of the section by Gaussian smoothing and its covariance by integrating vector fields tangent to the section. A weighted expansion of the coordinate marginals connects the two estimates, and a further section controls the smallest covariance eigenvalues.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/VCCXL.RXPQC}{mathpreprints.org/VCCXL.RXPQC} and \href{https://github.com/david44hello/paper_cube_sections_isotropic_constant/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 23:35 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25670512}{doi:10.5281/zenodo.25670512} (latest \href{https://doi.org/10.5281/zenodo.25670511}{25670511}) \textperiodcentered{} \href{https://github.com/david44hello/paper_cube_sections_isotropic_constant/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction and results}\label{sec:intro}
+For an origin-symmetric convex body $K$ of dimension $n$ let $C$ denote the covariance matrix of a uniformly distributed random point $X$ of $K$. The isotropic constant and the logarithmic gap of $K$ are
+\[
+ L_K=(\det C/|K|^2)^{1/(2n)},\qquad
+ G(K)=2n\log\frac1{\sqrt{12}L_K}.
+\]
+Here the volume and the determinant are taken on the linear span of $K$, and all logarithms are natural. The cube has isotropic constant $1/\sqrt{12}$. The sharp slicing conjecture for symmetric bodies states that $L_K\le1/\sqrt{12}$ for every such body \cite[Conjecture 1]{FMS}, that is, $G(K)\ge0$. The gap is invariant under invertible linear maps, additive under products, and zero for parallelepipeds.
+
+Central sections of cubes, that is, intersections with linear subspaces, contain the whole difficulty of this conjecture. If the vectors $v_1,\ldots,v_N$ span $\R^n$, then the map $x\mapsto(\langle x,v_i\rangle)_{i\le N}$ sends the symmetric polytope $\{x\in\R^n:|\langle x,v_i\rangle|\le1\text{ for all }i\}$ onto a central section of $[-1,1]^N$, and such polytopes approximate every origin-symmetric convex body. Since $L_K$ is invariant under invertible linear maps and continuous in the Hausdorff metric, the inequality $L_K\le1/\sqrt{12}$ for all central sections of cubes is equivalent to the full conjecture. We prove it here, with strict inequality, for all proper central sections for which each coordinate vector has a small projection onto the normal space. The squared length of these projections may be as large as $0.006$. Then the subspace makes an angle of less than $4.5$ degrees with every edge of the cube.
+
+Let $K=[-1,1]^N\cap H$ where $H=\ker A$ for a real $k\times N$ matrix $A$ with orthonormal rows, $1\le k<N$, $n=N-k$. Let $a_i=Ae_i$ be the columns. Put
+\[
+ P_0=A^\top A,\qquad \rho_i=|a_i|^2,\qquad
+ m=\max_i\rho_i,\qquad \delta=\sum_i\rho_i^2,\qquad L_0=\diag(\rho_i).
+\]
+Thus $P_0$ projects orthogonally onto the normal space $H^\perp$, and $\rho_i=|P_0e_i|^2$ are its diagonal entries. We call them the normal weights of the section. They sum to $k$, so $k\le mN$ and $\delta\le mk$. We prove the following results.
+\begin{itemize}
+ \item A bound on the individual $\rho_i$ implies strict inequality with an explicit gap for every codimension.
+ \item We compute the leading term and the first correction to the gap as $m\to0$, uniformly in $n$ and $k$.
+ \item We also obtain the leading term when $\delta/k$ tends to zero and $m$ stays below a fixed number less than $1/2$.
+\end{itemize}
+
+\begin{theorem}\label{th:sign}
+Let $A$ be a real $k\times N$ matrix with orthonormal rows, $1\le k<N$, and let $K=[-1,1]^N\cap\ker A$. If each column of $A$ has squared length at most $0.006$, that is, if $m\le0.006$, then the logarithmic gap of $K$ satisfies $G(K)>k/500$.
+\end{theorem}
+
+In terms of the isotropic constant this says $L_K<e^{-k/(1000n)}/\sqrt{12}$.
+
+For example, concatenate $r$ arbitrary orthonormal bases of $\R^k$ and divide all columns by $\sqrt r$. This gives $N=rk$ and $\rho_i=1/r$, so Theorem~\ref{th:sign} applies for $r\ge167$. The bases may repeat, and their relative orientations are arbitrary.
+
+We use the ambient matrix $C=\E XX^\top$, keeping the subscript $H$ on intrinsic determinants. Define
+\[
+ D_i=1-3\E X_i^2,\qquad Q=\diag(D_i),\qquad
+ D=\sum_i D_i=N-3\E |X|^2 .
+\]
+Each $D_i\ge0$ since the scalar marginal, if nondegenerate, is symmetric and unimodal on $[-1,1]$ by log concavity. The trace inequality for the log determinant gives
+\begin{equation}\label{eq:gap}
+ G(K)=2\log(|K|/2^n)-\log\det_H(3C)
+ \ \ge\ 2\log(|K|/2^n)+D-k .
+\end{equation}
+The corrections to the two terms on the right and the error of this inequality are all needed for the expansion. In the following statements $K$, $n$, $k$, $m$, $\delta$, $C$ and $D$ are as above. Fix $0<m_0<1/2$. In the asymptotic statements for $m\le m_0$ the implicit constants, and the constants written $C_{m_0}$ and $O_{m_0}$, may depend only on $m_0$. Elsewhere they are absolute unless indicated otherwise. We use $\|\cdot\|_{\mathrm F}$ for the Frobenius norm and $\|\cdot\|_{\op}$ for the Euclidean operator norm.
+
+\begin{theorem}\label{th:volume}
+For $m\le m_0$ the volume of the section satisfies $2\log(|K|/2^n)=k\log(6/\pi)-\tfrac3{10}\delta+O(\sqrt m\,\delta)$.
+\end{theorem}
+\begin{theorem}\label{th:inertia}
+For $m\le m_0$ the inertia deficit $D=N-3\E|X|^2$ satisfies $D=\tfrac25 k+\tfrac{18}{175}\delta+O(\sqrt m\,\delta)$.
+\end{theorem}
+\begin{theorem}\label{th:det}
+For $m\le m_0$ the covariance determinant satisfies $-\log\det_H(3C)=D-k+\tfrac9{50}\delta+O(\sqrt m\,\delta)$.
+\end{theorem}
+\begin{corollary}\label{cor:gap}
+For $m\le m_0$,
+\[
+ G(K)= k\big(\log(6/\pi)-3/5\big)-\tfrac3{175}\delta+O(\sqrt m\,\delta).
+\]
+\end{corollary}
+\begin{proof}
+Apply the three preceding theorems in the identity in \eqref{eq:gap}. The coefficient of $\delta$ is $-3/10+18/175+9/50=-3/175$.
+\end{proof}
+For the example with $r$ bases, $\delta=k/r$ and the remainder divided by $k$ is $O(r^{-3/2})$. For $k=1$ and $r\to\infty$ the gap remains bounded while $n=r-1$ tends to infinity. Hence $L_K$ tends to $1/\sqrt{12}$, so the dimension-independent bound $L_K\le1/\sqrt{12}$ is sharp even under the hypothesis of Theorem~\ref{th:sign}. We make no claim of optimality for the threshold $0.006$ or the factor $1/500$. In general $\delta$ may be much smaller than $mk$. Our bound on the remainder is still $o(\delta)$ uniformly as $m\to0$.
+
+\begin{theorem}\label{th:exceptional}
+Let $m\le m_0<1/2$, $a=2/(1-\sqrt{2m})$ and $t=\sqrt{\delta/k}$. Then
+\[
+ \frac{G(K)}k=\log(6/\pi)-3/5+O_{m_0}(t^2),\qquad
+ \frac{G(K)}k\ge\log(6/\pi)-3/5-(2.25+3.8a)t-.9 a^2t^2.
+\]
+In particular $G(K)>k/500$ for $m\le1/4$ and $\delta/k\le 2\cdot10^{-6}$.
+\end{theorem}
+
+The following estimate is the link between inertia and volume. Write $\E_0$ for expectation when $x$ is uniformly distributed on the section $K$, and $\E_s$, for $s>0$, for expectation when $x\in[-1,1]^N$ has the probability law proportional to $\exp(-|Ax|^2/(2s))\,dx$. Let $\overline f$ denote the mean of $f(t)$ under uniform probability on $[-1,1]$ and set $w(t)=1-t^2$.
+
+\begin{theorem}\label{th:marginal}
+Let $m\le m_0$ and let $p_i$, $1\le i\le N$, be smooth even functions on $[-1,1]$ with $\overline{p_i}=\overline{t^2p_i}=0$. Set
+\[
+ \mathcal N=\max_i\left(\|w p_i\|_\infty+
+ \sup_{-1\le b\le1}\left|\int_{-1}^b p_i(t)\,dt\right|\right).
+\]
+For every $s\ge0$,
+\begin{equation}\label{eq:marginal}
+ \left|\sum_i \E_s p_i(x_i)
+ -\frac{9}{8(1+3s)^2}\sum_i\rho_i^2\overline{t^4p_i}\right|
+ \le C_{m_0}\frac{\mathcal N\sqrt m\,\delta}{(1+3s)^{5/2}} .
+\end{equation}
+\end{theorem}
+The factor $w$ in the first part of $\mathcal N$ permits large test functions close to the endpoints. Corollary~\ref{cor:marginal} gives the resulting expansion of the marginal densities in $L^1$.
+
+\paragraph{What was known.}
+Vaaler's theorem \cite{Vaaler} gives the lower bound $|K|\ge 2^n$ for all central sections, see \cite{Karasev} for a proof via Rogers's argument. Ball's work \cite{Ball} uses the Brascamp--Lieb inequality for upper bounds on the volume of cube sections. For the central hyperplane perpendicular to a main diagonal, the classical volume ratio $|K|/2^n$ tends to $\sqrt{6/\pi}$ as $N\to\infty$, see \cite{BFG}. The coefficient $-3/(20N)$ in the relative volume expansion in that case appears in the scalar sinc expansion of Borwein, Borwein and Leonard \cite[(3)]{BBL} for the integral over $[-\pi,\pi]$, and also in Kerman, Ol'hava and Spektor \cite[Theorem 1]{KOS} for the integral over the half-line. The contribution beyond the first zero is exponentially small. This agrees with Theorem~\ref{th:volume} at $k=1$ and $\delta=1/N$.
+
+These results concern the volume of a section. The isotropic constant also involves its covariance matrix, and we control both together, for sections of growing codimension and for projections of very different lengths. The new steps are the lower volume bound by Gaussian smoothing, the tangential vector fields that control the inertia, the marginal expansion of Theorem~\ref{th:marginal}, and the removal of the smallest covariance eigenvalues.
+
+In \cite{Goel} we prove that the slicing conjecture above is equivalent to its entropy form for even log-concave densities, when each is stated in all dimensions and together with its equality cases. The present paper is independent of that result.
+
+\paragraph{Outline of the proof.}
+Our upper volume estimate follows Ball's method and uses the scalar coefficient above in a geometric Brascamp--Lieb bound. The lower estimate must account for the possible changes of sign of the Fourier product in growing codimension.
+
+We first obtain lower volume bounds by adding Gaussian noise to a projection of the full cube. Next we estimate the inertia by integrating tangential vector fields with zero flux on the faces, and bound a mixed term by applying geometric Brascamp--Lieb on $H$ and on its normal space. This proves Theorem~\ref{th:sign}. For the expansion we use the same fields with variable coordinate tests. They determine the quartic part of the marginal densities. Approximating a derivative at the endpoint of each marginal now gives a volume correction with error controlled at every positive smoothing time. Finally, we estimate the determinant by removing all directions of very small variance and applying the volume upper bound to a section of larger codimension. In general our results leave the conjecture open for sections with larger normal projections, and so for arbitrary origin-symmetric bodies.
+
+\section{Volume estimates}\label{sec:volume}
+
+\begin{proposition}\label{prop:volume}
+Set $V_K=2\log(|K|/2^n)-k\log(6/\pi)$. Then
+\[
+ V_K\ge-\tfrac94\sqrt{k\delta},\qquad
+ V_K>-.024k\quad\text{if }m\le .006.
+\]
+For $m\le .02$ we have $V_K\le-.3\delta+C_0\sum_i\rho_i^3$ for an absolute $C_0$.
+\end{proposition}
+
+\subsection{A heat identity}
+Let $x$ be uniform in the full cube, $Z=Ax$, and $p_s$ the density of $Z$ plus an independent centered Gaussian of covariance $sI_k$. Write $p_{-i,s}$ when the summand $a_i x_i$ is omitted. For $s>0$ put
+\[
+ \sigma=s+1/3,\quad J_s=-\frac{\Delta p_s(0)}{p_s(0)},\quad
+ g_i(u)=\frac{p_{-i,s}(u a_i)}{p_s(0)},\quad
+ j_i=-g_i'(1),\quad\lambda_i=1-g_i(1).
+\]
+The functions $g_i$ are smooth, even and log-concave by Gaussian convolution and marginalization. They are nonincreasing on the positive half-line and $\int_0^1g_i=1$. We have
+\begin{equation}\label{eq:heat-sums}
+ \lambda_i=-\int_0^1 u g_i'(u)\,du,\qquad
+ \sum_i j_i=J_s,\qquad \sum_i\lambda_i=k-sJ_s.
+\end{equation}
+Indeed $j_i=-a_i^\top \nabla^2p_s(0)a_i/p_s(0)$ by averaging $-g_i''$ on the interval. Also $0\le j_i\le\rho_i/s$, since the negative Hessian of $\log p_s$ at zero equals $I_k/s$ minus the covariance of $Z$ under the weight $e^{-|Z|^2/(2s)}$ divided by $s^2$, by differentiation. Replacing $a_i$ by $t a_i$ multiplies the density at zero by $\int_0^1 g_i(tu)\,du$, of derivative $-\lambda_i$ at one. Scaling all columns at once gives peak $t^{-k}p_{s/t^2}(0)$. Its logarithmic derivative at one is $-k+sJ_s$ by the heat equation. This proves \eqref{eq:heat-sums}.
+
+The unsmoothed density at zero is $|K|/2^N$, since $AA^\top=I_k$. Continuity there follows by bounded convergence in the slice integral, since the cube boundary meets $H$ in a relatively null set. The ratio of $p_s(0)$ to $(2\pi\sigma)^{-k/2}$ tends to one as $s\to\infty$ by direct integration. Thus the heat equation gives
+\begin{equation}\label{eq:heat}
+ V_K=\int_0^\infty (J_s-k/\sigma)\,ds.
+\end{equation}
+
+\subsection{Lower estimates}
+The following bound uses the Gaussian part of each one-dimensional profile:
+\begin{equation}\label{eq:slope}
+ -g_i'(u)/u\le j_i\exp((1-u^2)\rho_i/(2s))\qquad(0<u\le1).
+\end{equation}
+For $\rho_i>0$ remove variance $v\in(0,s)$ from the Gaussian noise along $a_i/|a_i|$. After omission of column $i$ the remaining density restricted to the line $u a_i$ is even and nonincreasing in $|u|$. To recover $g_i$ convolve this function with a scalar Gaussian of variance $\tau=v/\rho_i$ and divide by $p_s(0)$. By layer cake it suffices to compare derivatives for an interval $[-d,d]$. For $d>0$ the negative derivative of its convolution at $u$ is a positive constant times $e^{-u^2/(2\tau)}\sinh(ud/\tau)$. Use $\sinh(ud/\tau)\le u\sinh(d/\tau)$ and then let $v\uparrow s$. The convolution derivatives are uniformly bounded in $d$ for fixed $\tau$, and the level parameter is bounded. If $\rho_i=0$ both sides vanish.
+
+When $\rho_i/s\le 8/3$, bound the exponential in \eqref{eq:slope} by its chord on $[0,4/3]$. Since $\int_0^1 u^2(1-u^2)\,du=2/15$, this gives
+\[
+ \lambda_i-j_i/3\le j_i\frac{e^{4/3}-1}{20}\frac{\rho_i}s
+ \le \frac9{64}\frac{\rho_i^2}{s^2}.
+\]
+Otherwise the last bound follows from $\lambda_i\le1$ and $j_i\ge0$. Sum and use \eqref{eq:heat-sums}. The integral of the negative part in \eqref{eq:heat} is at most
+$\int_0^\infty\min(3k,27\delta/(64s^2))\,ds=\tfrac94\sqrt{k\delta}$.
+
+Now put $m_1=.006$ and let $m\le m_1$. Use $e^u\le1+u+.72u^2$ on $[0,1]$ by its power series. When $s\ge m_1/2$, \eqref{eq:slope} implies
+\[
+ \lambda_i\le j_i\left(\tfrac13+\frac{m_1}{15s}+
+ \frac{1.44m_1^2}{105s^2}\right),
+ \qquad
+ J_s\ge\frac{k}{\sigma}
+ -\frac{k}{(1+3s)^2}\left(\frac{.6m_1}s+\frac{.124m_1^2}{s^2}\right).
+\]
+Here $\int_0^1 u^2(1-u^2)^2\,du=8/105$, and the second bound follows by summation and $1/(1+z)\ge1-z$. For $s<m_1/2$ use $J_s\ge0$. Integration now bounds the loss, divided by $k$, by
+\[
+ m_1\left[1.5+.6\left(\log(1+2/(3m_1))-\frac1{1+3m_1/2}\right)+.248\right]<.024,
+\]
+using $\log(1+2/(3m_1))<4.72$ and $1/(1+3m_1/2)>.99$.
+
+\subsection{An upper estimate}
+Following Ball's method \cite{Ball}, we use the geometric Brascamp--Lieb inequality \cite[Proposition 2.8]{BCCT}. For unit vectors $v_i$ with positive weights $c_i$ such that $\sum_i c_i v_i v_i^\top=I$,
+\begin{equation}\label{eq:bl}
+ \int\prod_i f_i(v_i^\top y)^{c_i}\,dy
+ \le\prod_i\left(\int_{\R} f_i\right)^{c_i}
+\end{equation}
+for nonnegative integrable $f_i$. Let $m\le.02$ and put $f(t)=\sin(t)/t$, $f(0)=1$. With $v_i=a_i/\sqrt{\rho_i}$ and $c_i=\rho_i$, omitting zero columns, \eqref{eq:bl} yields
+\[
+ (6\pi)^{-k/2}\int_{\R^k}\prod_i |f(a_i^\top y)|\,dy
+ \le\prod_{\rho_i>0}\left((6\pi\rho_i)^{-1/2}
+ \int_{\R}|f(t)|^{1/\rho_i}\,dt\right)^{\rho_i}.
+\]
+For $0<t<\pi$, $z=-f'/f$ satisfies $(t^2z)'=t^2(1+z^2)$. Integration gives $z\ge t/3$ and then $z\ge t/3+t^3/45$. Therefore $0<f(t)\le e^{-t^2/6-t^4/180}$. Using $e^{-u}\le1-u+u^2/2$ for the quartic term and extending the positive majorant to the line gives a bound $1-.15\rho+.13125\rho^2$ for the normalized scalar integral over $[-\pi,\pi]$ by Gaussian moments. Outside use $|f(t)|\le1/|t|$, giving $O(\rho^2)$ for $0<\rho\le.02$. The product is integrable, and Fourier inversion for $Z$ at zero bounds $V_K$ by twice the log of the right hand side. This gives the last assertion of Proposition~\ref{prop:volume}.
+
+\section{Integration on the section}\label{sec:tangent}
+
+We construct vector fields with zero flux on every face of $K$. The coordinate weights vanish on opposite faces of the ambient cube. Projecting with these weights introduces a matrix inverse, which we control by a second divergence.
+
+For $x$ in the open cube put
+\[
+ w_i=1-x_i^2,\quad W=\diag(w_i),\quad U=AWA^\top,\quad T=U^{-1},
+ \quad P=A^\top T A,\quad l_i=P_{ii},\quad L=\diag(l_i).
+\]
+Then $U$ is positive definite. Put
+\[
+ S=T^{1/2}AW,\qquad R=W^{1/2}PW^{1/2},\qquad
+ B=W-WPW=W^{1/2}(I-R)W^{1/2}.
+\]
+Thus $R$ is an orthogonal projection of rank $k$, $AB=0$ and $0\preceq B\preceq W$. We use these fields at $x=X$ under expectation. Set $M_*=\sum_i w_i l_i^2$ and $\mathcal M=\E M_*$. By Cauchy on each column,
+\begin{equation}\label{eq:l-square}
+ \sum_i w_i l_i=k,\qquad M_*\le m\sum_i w_i a_i^\top T^2 a_i=m\tr T.
+\end{equation}
+
+\begin{proposition}\label{prop:tangent}
+For $m<1/2$,
+\begin{align}
+ \E\tr T&\le 1.5k+2\mathcal M\le\frac{1.5k}{1-2m},
+ \label{eq:inverse}\\
+ D&=\E\sum_i w_i l_i(1-3X_i^2)+2\E\langle SX,SLX\rangle,
+ \label{eq:inertia-main}\\
+ \left|\E\sum_i w_i l_i(1-3X_i^2)-.4k\right|&\le .9\mathcal M .
+ \label{eq:inertia-error}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+For a smooth vector function $v$ on the open cube the field $Bv$ takes values in $H$. Hence its divergence on $H$ is its ambient divergence, since its derivative has range in $H$. Differentiating,
+\[
+ \partial_iP=2x_i P e_i e_i^\top P,\qquad
+ \partial_iB=-2x_i(I-WP)e_i e_i^\top(I-PW).
+\]
+As $x^\top P=0$ on $H$, this gives
+\begin{equation}\label{eq:div}
+ \operatorname{div}(Bv)
+ =-2x^\top v+2x^\top WL(I-PW)v+\sum_{i,j}B_{ij}\partial_i v_j .
+\end{equation}
+For $v_j=l_j g_j(x_j)$ the last sum is
+\begin{equation}\label{eq:diffL}
+ \sum_i w_i(1-w_i l_i)l_i g_i'(x_i)+2x^\top Jg,\qquad
+ J=B\circ P\circ P ,
+\end{equation}
+where $\circ$ denotes entrywise product. The Schur product theorem gives $0\preceq J\preceq WL^2$.
+
+Choose a smooth nondecreasing function $\chi$ that vanishes on $(-\infty,-1]$ and equals one on $[0,\infty)$. Write $\chi_j(t)=\chi(t+j)$ and evaluate the cutoff and its derivative at $t=\log\det U$. Each field used below, multiplied by $\chi_j$, extends smoothly up to the closed section, vanishing near singular $U$. Its flux is zero on the boundary. Indeed, on the face $x_i=\pm1$ the outward normal in $H$ is proportional to the projection of $e_i$ into $H$, and row $i$ of $B$ vanishes where the inverse exists. Since $\nabla\log\det U=-2Lx$, integration gives
+\begin{equation}\label{eq:cut}
+ \E[\chi_j\operatorname{div}(Bv)]=2\E[\chi_j'(Lx)^\top Bv].
+\end{equation}
+
+Let $z=W^{1/2}Lx$. First set $v=Lx$. Equations \eqref{eq:div}--\eqref{eq:diffL} give
+\begin{align*}
+ \operatorname{div}(BLx)
+ &=3k-2\tr T-\sum_i w_i^2 l_i^2
+     +2z^\top(I-R)z+2x^\top Jx\\
+ &\le3k-2\tr T+4M_* .
+\end{align*}
+Here $x^\top Lx=\tr T-k$ and $x^\top Jx\le |z|^2\le M_*$. The right side of \eqref{eq:cut} is nonnegative. Using \eqref{eq:l-square} first gives $(2-4m)\E[\chi_j\tr T]\le3k$, proving integrability by monotone convergence. Keeping $M_*$ in the inequality gives \eqref{eq:inverse}.
+
+For each of $v=x,WLx$ the right side of \eqref{eq:cut} tends to zero, since
+\[
+ |(Lx)^\top Bv|\le |z|\,|W^{1/2}v|\le \sqrt{M_*}(\sqrt N+\sqrt{M_*}).
+\]
+For $v=x$, \eqref{eq:div} is integrable by the same bounds. Its zero expectation gives \eqref{eq:inertia-main}, using $S^\top S=WPW$.
+For $v=WLx$ we obtain
+\begin{align}
+ \operatorname{div}(BWLx)&=\sum_i w_i l_i(1-5x_i^2)+\mathcal E,
+ \label{eq:thirdfield}\\
+ \mathcal E&=\sum_i w_i^2 l_i^2(2-3w_i)
+       +2z^\top(I-R)Wz+2x^\top J W x .\notag
+\end{align}
+The last two terms together have absolute value at most $4|z||Wz|\le |z|^2+4|Wz|^2$. Hence
+\[
+ |\mathcal E|\le\sum_i w_i l_i^2
+ \big(w_i |2-3w_i|+(1+4w_i^2)(1-w_i)\big)\le\tfrac32 M_* .
+\]
+For $0\le w\le2/3$, the parenthesis is $1+w+w^2-4w^3$. Up to $1/4$ bound $w+w^2$ by $5/16$. From $1/4$ to $1/2$ discard $w^2-4w^3$, and from $1/2$ to $2/3$ use $w^2-4w^3\le-w^2$. For $2/3\le w\le1$ it equals $1+w(1-w)(4w-3)\le5/4$. This proves integrability. Taking expectations in \eqref{eq:thirdfield} and multiplying by $3/5$ gives \eqref{eq:inertia-error} by \eqref{eq:l-square}.
+\end{proof}
+
+\section{An energy estimate on the section}\label{sec:energy}
+
+To control the mixed term in Proposition~\ref{prop:tangent}, we
+first estimate an exponential integral over $H$, then integrate the
+bound over $\R^k$. The second integral introduces the inverse matrix $T$
+by completion of the square.
+
+\begin{lemma}\label{lem:energy}
+Let $Q'$ be a deterministic diagonal matrix with entries of absolute
+value at most one. Then
+\[
+ \E |S Q' X|^2\le
+ \begin{cases}
+ 3.6 k & \text{if }m\le 1/2,\\
+ .30 k & \text{if }m\le .006\text{ and }D<.4k.
+ \end{cases}
+\]
+These bounds hold also for $S v(X)$ when each $v_i(X)$ is a measurable
+odd function of $X_i$ alone satisfying $|v_i(X)|\le |X_i|$.
+\end{lemma}
+
+\begin{proof}
+Write $b=AWv(X)$, so $|Sv(X)|^2=b^{\mathsf T}Tb$. Let $c_i=1-\rho_i$
+and let $u_i$ be the projection of the $i$-th coordinate vector onto $H$,
+divided by $\sqrt{c_i}$. The $u_i$ are unit vectors satisfying
+$\sum_i c_i u_i u_i^{\mathsf T}=\Id_H$. Choose parameters
+\[
+ \beta>1/(8(1-m)),\qquad 0<\alpha\le\beta-1/(8(1-m)).
+\]
+For $\theta\in\R^k$ set $t_i=a_i^{\mathsf T}\theta$.
+By the geometric Brascamp--Lieb inequality
+\cite[Proposition~2.8]{BCCT} on $H$,
+\begin{align*}
+ &\E\exp(\theta^{\mathsf T}b-\beta\theta^{\mathsf T}U\theta)\\
+ &\qquad\le\frac1{|K|}\prod_i
+ \left[\frac1{\sqrt{c_i}}\int_{-1}^1
+ \exp\left(\frac{(1-u^2)(t_i v_i(u)-\beta t_i^2)}{c_i}\right)
+ du\right]^{c_i}.
+\end{align*}
+Here the change of variable on the line is
+$u=\sqrt{c_i}\langle u_i,x\rangle=x_i$ for $x\in H$.
+By symmetry we may replace the exponential of the term linear in $t_i$
+inside the integral by its hyperbolic cosine. Use $\cosh z\le e^{z^2/2}$
+and define
+\[
+ F_c(t)=\int_0^1 e^{-t^2 B_c(u)/c}\,du,\qquad
+ B_c(u)=(1-u^2)\left(\beta-\frac{u^2(1-u^2)}{2c}\right).
+\]
+Since $\sum_i c_i=n$ and $-c_i\log c_i\le\rho_i$, the bound becomes
+\begin{equation}\label{eq:energy-first}
+ \E\exp(\theta^{\mathsf T}b-\beta\theta^{\mathsf T}U\theta)
+ \le \frac{2^n}{|K|}\,e^{k/2}\prod_i F_{c_i}(t_i)^{c_i}.
+\end{equation}
+Also $B_{c_i}(u)\ge\alpha(1-u)$ since $u^2(1-u^2)\le1/4$, and hence
+\begin{equation}\label{eq:energy-tail}
+ F_{c_i}(t)\le (1+\alpha t^2/(2c_i))^{-1}.
+\end{equation}
+Indeed $(1-e^{-s})/s\le (1+s/2)^{-1}$ for $s\ge0$ by differentiation
+of $(2+s)e^{-s}-(2-s)$ and continuity at zero.
+
+For $\rho_i>0$ the unit vectors $a_i/\sqrt{\rho_i}$ and weights $\rho_i$
+resolve the identity in $\R^k$. A second application of geometric
+Brascamp--Lieb bounds the integral of the product in
+\eqref{eq:energy-first} by $\prod_{\rho_i>0} J_i^{\rho_i}$, where
+\[
+ J_i=\int_{\R} F_{c_i}(\sqrt{\rho_i}\,z)^{p_i}\,dz,\qquad
+ p_i=c_i/\rho_i .
+\]
+Zero columns have factor one. Suppose $J_i\le J_*$ for all nonzero
+columns. By Tonelli and the Gaussian integral,
+\[
+ (\pi/\beta)^{k/2}\E\left[(\det U)^{-1/2}
+             \exp(b^{\mathsf T}Tb/(4\beta))\right]
+ \le \frac{2^n}{|K|}e^{k/2} J_*^k .
+\]
+Since $0\prec U\preceq\Id$ almost surely, the bound ensures integrability
+of both $-\log\det U$ and $b^{\mathsf T}Tb$. Jensen's inequality gives
+\begin{equation}\label{eq:energy-jensen}
+ \frac1k\E|Sv(X)|^2
+ \le 2\beta\left(1-\frac2k\log\frac{|K|}{2^n}
+      +\log\left(\frac{\beta J_*^2}{\pi}\frac{\E\tr U}{k}\right)\right).
+\end{equation}
+
+For $m\le1/2$ take $\beta=1/2$, $\alpha=1/4$. Then $p_i\ge1$, so
+\eqref{eq:energy-tail} and Bernoulli's inequality give
+$J_i\le\int_{\R}(1+z^2/8)^{-1}dz=\pi\sqrt8$. Use $\tr U\le k$ and
+Vaaler's bound $|K|\ge2^n$ (see \cite[Theorem~1.1 and Section~2]{Karasev}) in
+\eqref{eq:energy-jensen} to get $\log(4\pi e)<3.6$.
+
+Now let $m\le .006$ and $D<.4k$. We have
+\begin{equation}\label{eq:energy-trace}
+ \E\tr U=\tfrac23k+\tfrac13\sum_i\rho_i D_i
+ \le \tfrac23k+\tfrac{.4}3 mk<.668k
+\end{equation}
+since $D_i\ge0$ by the even nonincreasing marginal density on $[0,1]$.
+Choose $\beta=.15$, $\alpha=.024$. For $c=c_i$, $p=p_i\ge165$ the
+integrand of $J_i$ is $(\int_0^1 e^{-z^2 B_c(u)/p}du)^p$. Under
+uniform probability on $[0,1]$, $B_c$ has mean
+$2\beta/3-4/(105c)$ and takes values in $[0,\beta]$. The second
+derivative of its log moment generating function is at most
+$\beta^2/4$, by the variance bound on that interval under every tilt.
+On $|z|\le20$ the integrand is therefore at most
+\[
+ \exp\left[-z^2\left(.1-\frac4{105c}-\frac{400\beta^2}{8p}\right)\right]
+ \le e^{-.0548z^2}.
+\]
+On the complement use \eqref{eq:energy-tail} and
+$(1+.012z^2/p)^{-p}\le(1+.012z^2/165)^{-165}$. Inserting $|z|/20$
+in the tail gives
+\[
+ J_i\le \sqrt{\pi/.0548}+
+ \frac{165}{164\cdot .012\cdot20}(1+4.8/165)^{-164}
+ <7.58+.04=7.62 .
+\]
+Here $164\log(1+4.8/165)>4.69$ by the quadratic lower bound on the
+logarithm. Proposition~\ref{prop:volume} gives
+$2\log(|K|/2^n)/k>.622$, and
+$\log(.668\beta\cdot7.62^2/\pi)<\log(1.86)<.621$.
+Substitution in \eqref{eq:energy-jensen} proves the second assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sign}]
+We prove $D\ge(.4-3.38m)k$ for $m\le .006$. We need only consider
+$D<.4k$. Put $L'=L-1.5 L_0$. Since $S^{\mathsf T}S\preceq W$,
+Cauchy--Schwarz on each column gives
+\begin{align*}
+ \E|SL'X|^2
+ &\le \E\sum_i w_i\big(a_i^{\mathsf T}(T-1.5\Id)a_i\big)^2\\
+ &\le m\E\tr\big(U(T-1.5\Id)^2\big)
+ =m\big(\E\tr T-3k+2.25\E\tr U\big)\\
+ &\le \left(\frac3{1-2m}+.3\right)m^2k\le3.34m^2k .
+\end{align*}
+The last line uses Proposition~\ref{prop:tangent} and
+\eqref{eq:energy-trace}. Take $\eta=(\E|SX|^2/k)^{1/2}\le\sqrt{.30}$
+and $Q'=2 L_0/m-\Id$. Using Lemma~\ref{lem:energy} for this contraction
+and $2L_0=m(\Id+Q')$ gives
+\[
+ \frac2{mk}\E\langle SX,SLX\rangle
+ \ge 1.5(\eta^2-\eta\sqrt{.30})-2\eta\sqrt{3.34}\ge-2.003 .
+\]
+The quadratic is decreasing on the stated range of $\eta$, and the first
+term vanishes at the right endpoint. Thus Proposition~\ref{prop:tangent}
+gives
+\[
+ D\ge \left(.4-\left(\frac{1.35}{1-2m}+2.003\right)m\right) k
+ \ge (.4-3.38m)k .
+\]
+Finally \eqref{eq:gap} and Proposition~\ref{prop:volume} yield
+\[
+ G(K)\ge 2\log(|K|/2^n)-k+D>
+ k(.6465-.024-.6-3.38\cdot.006)>k/500 .
+\]
+Here $\log(6/\pi)>\log(21/11)>.6465$ by the first three terms of the
+series for $2\operatorname{arctanh}(5/16)$.
+\end{proof}
+
+\section{The inertia of the section}\label{sec:inertia}
+
+We first quantify the inverse estimate in terms of $\delta$. We then
+evaluate the two terms in the inertia identity to the next order.
+Throughout this section $m\le m_0<1/2$ and $x$ inside an expectation denotes the uniform point $X$.
+Write $r=BLx$. Testing \eqref{eq:div} with the fields $Be_i x_j$ gives
+\begin{equation}\label{eq:linear}
+ 2C=\E B+2\E r x^\top
+ =\tfrac23 I+\tfrac13 Q-\E WPW+2\E r x^\top .
+\end{equation}
+Indeed the divergence is $B_{ij}-2x_i x_j+2r_i x_j$.
+The cutoff in \eqref{eq:cut} can be removed by dominated convergence,
+since $0\preceq B\preceq W\preceq I$ and
+$\E|r|^2\le\E x^\top LBLx\le\mathcal M$.
+
+\begin{lemma}\label{lem:inverse}
+For $m<1/2$, put $a=2/(1-\sqrt{2m})$ and
+$\mathcal J=\E\tr[U(T-\frac32 I)^2]$. Then
+\begin{equation}\label{eq:invweight}
+ \sqrt{\mathcal M}\le a\sqrt\delta,\qquad
+ \mathcal J\le 2(a+1/2)^2\delta,\qquad
+ \hs{Q}\le (1+2/\sqrt3)\sqrt{\mathcal M}.
+\end{equation}
+In particular
+\begin{equation}\label{eq:exceptionalD}
+ |D-\tfrac25 k|\le .9a^2\delta+3.8a\sqrt{k\delta}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The diagonal of \eqref{eq:linear} gives $D_i=\E w_i^2 l_i-2\E r_i x_i$.
+The first vector has squared norm at most $\mathcal M$ by Cauchy--Schwarz,
+and $\E x_i^2\le 1/3$ gives the asserted bound on $Q$.
+Since $\E\tr U=2k/3+\tr(Q L_0)/3$, Proposition~\ref{prop:tangent}
+gives
+\[
+ \mathcal J=\E\tr T-3k+\tfrac94\E\tr U
+ \le 2\mathcal M+\tfrac34\tr(Q L_0)
+ \le 2(\sqrt{\mathcal M}+\sqrt\delta/2)^2.
+\]
+We have pointwise
+\[
+ \sum_i w_i(l_i-\tfrac32\rho_i)^2
+ \le m\tr[U(T-\tfrac32 I)^2]
+\]
+by Cauchy--Schwarz on each column. Thus
+$\sqrt{\mathcal M}\le\frac32\sqrt\delta+\sqrt{m\mathcal J}$, which
+gives \eqref{eq:invweight} after absorption. Finally
+$\E|SLx|^2\le\mathcal M$ and $\E|Sx|^2\le3.6k$ by Lemma~\ref{lem:energy}.
+Apply Cauchy--Schwarz to the mixed term of Proposition~\ref{prop:tangent}
+to obtain \eqref{eq:exceptionalD}.
+\end{proof}
+
+\subsection{Estimates with the individual normal weights}
+
+In what follows constants may depend on $m_0$, and $\lesssim$ denotes an inequality up to such a constant factor. Thus
+$\mathcal M+\mathcal J\lesssim\delta$. We first prove
+\begin{equation}\label{eq:smallmixed}
+ \E\sum_i w_i(l_i-\tfrac32\rho_i)^2\lesssim m\delta,\qquad
+ \E|SLx|^2\lesssim m\delta .
+\end{equation}
+The first estimate follows from Lemma~\ref{lem:inverse} and its proof.
+Since $S^\top S\preceq W$, it suffices for the second estimate to bound
+$Y=\E|SL_0 x|^2$. Put
+\[
+ b_0=AWL_0x,\quad y_0=A^\top T b_0,\quad
+ \Lambda_0=(I-R)WL_0R .
+\]
+Then $|W^{1/2}y_0|^2=|SL_0x|^2$. We apply \eqref{eq:div} to
+$BWL_0y_0$. Differentiating,
+\[
+ \partial_j (T b_0)
+ =T a_j\big[2x_j(y_0)_j+(3w_j-2)\rho_j\big].
+\]
+Using $BWL_0P=W^{1/2}\Lambda_0 W^{-1/2}$ in the interior gives
+\begin{align*}
+ 4Y={}&4\E x^\top LW^2 L_0 y_0-2\E x^\top LWPW^2 L_0 y_0\\
+ &+\E\sum_j(\Lambda_0)_{jj}
+       \big[2x_j(y_0)_j+(3w_j-2)\rho_j\big].
+\end{align*}
+Here $-2x^\top WL_0y_0$ from the divergence of $B$ combines with
+$-2\sum_i w_i x_i\rho_i(y_0)_i$ from differentiating $W$.
+Since $R$ is an orthogonal projection,
+$|(\Lambda_0)_{jj}|\le 2m w_j l_j$. The first line and the terms
+with $(y_0)_j$ therefore cost $O(m\sqrt{\mathcal M Y})$ by
+Cauchy--Schwarz, and the rest costs $O(m\sqrt{\mathcal M\delta})$.
+The cutoff in \eqref{eq:cut} may be removed since $|SL_0x|^2\le\delta$
+and $|(Lx)^\top BWL_0 y_0|\le m\sqrt{M_*}|W^{1/2}y_0|$.
+Absorption gives $Y\lesssim m\delta$, proving \eqref{eq:smallmixed}.
+
+Write $w(t)=1-t^2$, and let $\overline f$ denote the mean of $f(t)$
+under uniform probability on $[-1,1]$. For measurable $b_i$ bounded
+in absolute value by one,
+\begin{equation}\label{eq:uniformreplace}
+ \E\sum_i w_i l_i^2 b_i(x_i)
+ =\tfrac94\sum_i\rho_i^2\,\overline{w b_i}+O(\sqrt m\,\delta).
+\end{equation}
+Indeed replacing $l_i^2$ by $9\rho_i^2/4$ costs $O(\sqrt m\,\delta)$
+by \eqref{eq:smallmixed} and Cauchy--Schwarz. Each marginal is a
+mixture of uniforms on $[-d,d]$, $0<d\le1$, by symmetry and
+unimodality. Its total variation distance to uniform probability
+on $[-1,1]$ is at most the mixing average of $1-d$, bounded by
+the average of $1-d^2$, which is $D_i$. Thus the remaining error
+costs $O(\sum_i\rho_i^2 D_i)=O(m\sqrt\delta\,\hs Q)=O(m\delta)$.
+
+For smooth functions $p_i$ on $[-1,1]$ of uniform mean zero, with
+$|p_i|,|p_i'|\le1$, put $z_i=p_i(x_i)$. For every deterministic
+positive semidefinite matrix $F$,
+\begin{equation}\label{eq:polycoordinate}
+ \E z^\top Fz\lesssim \tr F+\delta\norm{F}_{\op}.
+\end{equation}
+Indeed solve $(w u_i)'=p_i$ by taking the primitive vanishing
+at both endpoints. Then $u_i$ extends smoothly to the endpoints,
+$|u_i|\le1$ by integrating from the nearer endpoint, and
+$|w u_i'|\le3$. Apply \eqref{eq:div} with $v_i=u_i(x_i)(Fz)_i$.
+The cutoff applies as for \eqref{eq:linear}. The terms from
+$w_i u_i'(x_i)$ and $-2x_i u_i(x_i)$ give $z^\top Fz$.
+The correction from $B_{ii}-w_i=-w_i^2l_i$ and the term
+$2r^\top v$ cost $O(\sqrt{\mathcal M\,\E|Fz|^2})$ in expectation.
+The remaining term is
+$\sum_{ij} B_{ij} F_{ij}u_i(x_i)p_j'(x_j)$.
+It is bounded in absolute value by $\tr F$, since the Schur
+product satisfies $0\preceq B\circ F\preceq I\circ F$.
+Use $|Fz|^2\le\norm{F}_{\op}z^\top Fz$ and absorb.
+
+\subsection{Projection estimates for variable tests}
+
+Let $h_i,v_i$ be smooth functions on $[-1,1]$, odd and even
+respectively. Assume
+\[
+ |(w h_i)'|,\ |(w v_i)'|\le 1,\qquad
+ \overline{w v_i}=\mu\,\overline w
+\]
+with the same $\mu$ for all $i$. In particular $|h_i|,|v_i|\le1$ by
+integration from the nearer endpoint. We use $h_i,v_i$ without
+arguments also for their values at $x_i$. Put
+\[
+ V=\diag(v_i),\quad \Lambda=(I-R)VR,\quad
+ P_*=\tfrac32 P_0,\quad R_*=W^{1/2}P_* W^{1/2},\quad
+ \Lambda_*=(V-\mu I)R_* .
+\]
+For $(Y,Y_*)=(R,R_*),(\Lambda,\Lambda_*)$ we have
+\begin{equation}\label{eq:projreplace}
+ \E\hs{Y-Y_*}^2\lesssim\delta,\qquad
+ |Y_{ij}|\le2\sqrt{w_i l_i w_j l_j},\qquad
+ \sum_j(Y_{ij}^2+Y_{ji}^2)\le 8 w_i l_i .
+\end{equation}
+The entry and row estimates follow from $R_{ii}=w_i l_i$,
+$\sum_j R_{ij}^2=R_{ii}$ and $\Lambda=VR-RVR$.
+For $R$ the first estimate follows from
+$\hs{R-R_*}^2=\tr[U^2(T-\frac32 I)^2]$ and $U\preceq I$.
+For $\Lambda$, put $V_0=T^{1/2}AW^{1/2}$, so
+$V_0V_0^\top=I_k$ and $R=V_0^\top V_0$. Then
+\[
+ R(V-\mu I)R=V_0^\top Z V_0,\qquad
+ Z=T^{1/2}AW(V-\mu I)A^\top T^{1/2}.
+\]
+We claim $\E\hs Z^2\lesssim\delta$.
+Since $\norm Z_{\op}\le2$, the rows and columns in the spectral
+subspace of $U$ below $1/3$ cost $O(\delta)$ in expectation.
+Indeed its expected dimension is $O(\mathcal J)$ since
+$(1-3u/2)^2/u$ is bounded below there.
+On its orthogonal complement the inverse has norm at most three.
+Also $\E\hs{AW(V-\mu I)A^\top}^2\lesssim\delta$
+by \eqref{eq:polycoordinate} with $p_i=w(v_i-\mu)$ after a
+constant rescaling and $F=P_0\circ P_0$, since
+$F\preceq L_0$ and $\tr F=\delta$. This proves the claim.
+Now use $\Lambda=(V-\mu I)R-V_0^\top Z V_0$ to finish
+\eqref{eq:projreplace}.
+
+Call an index exceptional at $x$ if $l_i>3m$. Then
+\begin{equation}\label{eq:badindices}
+ \E\sum_{i:\ l_i>3m}w_i l_i^2\lesssim m\delta
+\end{equation}
+by \eqref{eq:smallmixed}. Since $l_i>3m$ in this sum, division by $3m$ gives $\E\sum_{i:\ l_i>3m}w_i l_i\lesssim\delta$ as well. We have
+\begin{equation}\label{eq:diagreplace}
+ \E\sum_i l_i\left|\Lambda_{ii}-(v_i-\mu) w_i l_i\right|
+ \lesssim\sqrt m\,\delta .
+\end{equation}
+Indeed the absolute value is $|(V_0^\top Z V_0)_{ii}|\le2w_i l_i$,
+which handles the exceptional indices. On the other indices,
+use $|V_0 e_i|^2=w_i l_i$ and Cauchy--Schwarz to bound their sum
+by $\sqrt{M_*}\sqrt{3m\tr Z^2}$ before taking expectations.
+
+We also have
+\begin{equation}\label{eq:cubicreplace}
+ \E\left|\sum_{ij}d_{ij}\sqrt{w_iw_j}\,P_{ij}^2 Y_{ij}\right|
+ \lesssim\sqrt m\,\delta
+\end{equation}
+for $Y=R$ with $d_{ij}=x_i h_j$, and for $Y=\Lambda$ or
+$\Lambda^\top$ with $d_{ij}=x_i x_j$.
+First replace the squares by $(P_*)_{ij}^2$ and $Y$ by $Y_*$,
+using the transposed replacement for $\Lambda^\top$.
+After these substitutions the expectation is $O(m\delta)$.
+Indeed the remaining factors outside $(P_0)_{ij}^3$ separate
+into centered functions with bounded first derivatives from the list
+$tw$, $wh_i$ and $tw(v_i-\mu)$. Apply Cauchy--Schwarz and
+\eqref{eq:polycoordinate} to $F=P_0\circ P_0\circ P_0$, which
+has trace at most $m\delta$ and operator norm at most $m^2$
+by the Schur product theorem.
+
+We justify the substitutions. Changing $Y$ with the squares already
+replaced costs $O(\sqrt m\,\delta)$ by \eqref{eq:projreplace} and
+$\sum_{ij}(P_0)_{ij}^4\le m\sum_{ij}\rho_i(P_0)_{ij}^2=m\delta$.
+For the squares, pair $R-R_*$ with the matrix of entries
+$d_{ij}(P_{ij}+(P_*)_{ij})Y_{ij}$ on pairs with neither index exceptional.
+The expected squared Frobenius norm of this matrix is at most
+\[
+ C_{m_0} m\,\E\sum_i(l_i+\rho_i)w_i l_i\lesssim m\delta
+\]
+by the row bound in \eqref{eq:projreplace} and $P_{ij}^2\le l_i l_j$.
+On exceptional rows the original terms have absolute sum at most
+\[
+ 2\sum_{i:\ l_i>3m}\sum_j\sqrt{l_i l_j}\,R_{ij}^2
+ \le 2\left(\sum_{i:\ l_i>3m}w_i l_i^2\right)^{1/2}\sqrt{M_*}.
+\]
+Use \eqref{eq:badindices} and the same argument on exceptional columns.
+For the terms with replaced squares and original $Y$, the expected
+sum of $Y_{ij}^2$ on these rows and columns is $O(\delta)$ by
+\eqref{eq:projreplace} and \eqref{eq:badindices}.
+Cauchy--Schwarz with the fourth powers of $(P_0)_{ij}$ now gives
+\eqref{eq:cubicreplace}.
+
+\subsection{Two evaluations of the divergence}
+
+Keep the same test functions and put $y=PWLx$.
+The estimates we need both here and for the coordinate marginals are
+\begin{align}
+ \E\sum_i l_i (w h_i)'(x_i)&=O(\sqrt m\,\delta),
+ \label{eq:oddfield}\\
+ \E\sum_i y_i (w v_i)'(x_i)&=
+ -\tfrac94\sum_i \rho_i^2
+ \overline{w(v_i-\mu)(3w-2)}+O(\sqrt m\,\delta).
+ \label{eq:evenfield}
+\end{align}
+Both error bounds scale linearly with the corresponding derivative
+bound if it differs from one. We use \eqref{eq:div} for the two
+fields $BLh$ and $BVy$. Since
+\[
+ \E|W^{1/2}y|^2=\E |SLx|^2\lesssim m\delta
+\]
+by \eqref{eq:smallmixed}, and $|W^{1/2}Lh|^2\le M_*$, the cutoff
+terms in \eqref{eq:cut} tend to zero by dominated convergence.
+The terms without weights are integrable since $\sum_i l_i=\tr T$ and $|y|\le\sqrt{\tr T}\,|SLx|$. The following bounds give integrability of the remaining terms.
+
+First use $BLh$. Differentiating the scalar factors and using
+$\partial_i l_j=2x_i P_{ij}^2$ gives
+\begin{align*}
+ \E\sum_i l_i (wh_i)'(x_i)
+ ={}&\E\sum_i w_i l_i^2\big[(wh_i)'(x_i)-2x_i h_i\big]
+       +2\E y^\top WLh\\
+ &+2\E\sum_{ij}x_i h_j\sqrt{w_i w_j}\,P_{ij}^2 R_{ij}.
+\end{align*}
+Here the differentiated $L$ contributes $-2x^\top(B\circ P\circ P)h$
+on the right. The last two terms cost $O(\sqrt m\,\delta)$ by Cauchy--Schwarz
+and \eqref{eq:cubicreplace}. The first term has the same bound by
+\eqref{eq:uniformreplace}, since
+$\overline{w(wh_i)'-2tw h_i}=\overline{(w^2 h_i)'}=0$.
+This gives \eqref{eq:oddfield}.
+
+For $BVy$, put $z=TAWLx$ so $y=A^\top z$. Differentiation gives
+\[
+ \partial_j z=T a_j\big[2x_j y_j+(3w_j-2)l_j\big]
+       +2x_j T\sum_i a_i w_i x_i P_{ij}^2.
+\]
+Since $BVP=W^{1/2}\Lambda W^{-1/2}$, the integrated identity becomes
+\begin{align*}
+ \E\sum_i y_i(wv_i)'(x_i)
+ ={}&\E\sum_i w_i l_i y_i(wv_i)'(x_i)+2\E y^\top WV y\\
+   &-\E\sum_j \Lambda_{jj}\big[2x_j y_j+(3w_j-2)l_j\big]\\
+   &-2\E\sum_{ij} x_i x_j \sqrt{w_i w_j}\,P_{ij}^2 \Lambda_{ji}.
+\end{align*}
+The terms containing $y_i$ or $y_j$ on the right cost
+$O(\sqrt m\,\delta)$ by \eqref{eq:smallmixed}, Cauchy--Schwarz and
+$|\Lambda_{jj}|\le2w_j l_j$. The last line has the same bound by
+\eqref{eq:cubicreplace}. Apply \eqref{eq:diagreplace} and
+\eqref{eq:uniformreplace} to the remaining term to obtain
+\eqref{eq:evenfield}.
+
+\begin{proof}[Proof of Theorem~\ref{th:inertia}]
+Set $h_i(t)=tw(t)$ and $v_i(t)=w(t)$ for all $i$. These tests have
+bounded derivatives after multiplication by $w$ and give $\mu=4/5$.
+Since $(t w^2)'=w(1-5t^2)$ and $\sum_i w_i l_i=k$,
+\eqref{eq:oddfield} yields
+\[
+ \E\sum_i w_i l_i(1-3x_i^2)=\tfrac25 k+O(\sqrt m\,\delta).
+\]
+By $(w^2)'=-4tw$ and \eqref{eq:evenfield},
+\[
+ 4\E\langle Sx,SLx\rangle
+ =\tfrac94\delta\,\overline{w(w-4/5)(3w-2)}+O(\sqrt m\,\delta)
+ =\tfrac94\,\tfrac{16}{175}\delta+O(\sqrt m\,\delta),
+\]
+where the last identity uses $\overline w=2/3$,
+$\overline{w^2}=8/15$ and $\overline{w^3}=16/35$.
+Inserting both estimates in \eqref{eq:inertia-main} gives
+$D=\tfrac25 k+\tfrac{18}{175}\delta+O(\sqrt m\,\delta)$.
+\end{proof}
+
+\section{The quartic part of the marginal densities}\label{sec:marginals}
+
+\begin{proof}[Proof of Theorem~\ref{th:marginal}]
+First consider $s=0$. We can assume $\mathcal N=1$ by homogeneity, since $\mathcal N=0$ forces all the tests to vanish. Define the following primitives on each coordinate, choosing zero left endpoint values for the products with $w(t)=1-t^2$:
+\[
+ (w u_i)'=p_i,\qquad (w h_i)'=w p_i,\qquad (w v_i)'=w u_i.
+\]
+The products also vanish at the right endpoint, by the moment hypotheses for the first two and the oddness of $u_i$ for the last. The quotients therefore extend smoothly across both endpoints. The functions $u_i,h_i$ are odd and $v_i$ is even. We have
+\[
+ \|w u_i\|_\infty,\ \|(w h_i)'\|_\infty,\ \|(w v_i)'\|_\infty\le1,
+ \qquad \overline{w v_i}=-\overline{t w u_i}
+ =\tfrac12\overline{t^2p_i}=0 .
+\]
+The last identities follow by integration by parts. In particular, the common mean parameter of \eqref{eq:evenfield} is zero.
+
+Write $u(x)$ for the vector of $u_i(x_i)$ and $y=PWLx$. In \eqref{eq:div} use the field $B u(x)$. The cutoff can be removed as for \eqref{eq:linear}, since the individual functions and derivatives are bounded for every fixed family of tests. In the diagonal terms use $w_i u_i'(x_i)-2x_i u_i(x_i)=p_i(x_i)$ to obtain
+\[
+ \E\sum_i p_i(x_i)
+ =\E\sum_i l_i(w h_i)'(x_i)+2\E\sum_i (w v_i)'(x_i)y_i .
+\]
+Although $u_i'$ need not be uniformly bounded over test families, only the displayed normalized derivatives of $w h_i$ and $w v_i$ enter the following estimate. Apply \eqref{eq:oddfield} and \eqref{eq:evenfield} to get
+\[
+ \E\sum_i p_i(x_i)=-\frac92\sum_i\rho_i^2
+ \overline{w v_i(3w-2)}+O(\sqrt m\,\delta).
+\]
+Since $3w-2=(tw)'$,
+\[
+ \overline{w v_i(3w-2)}
+ =-\overline{t w^2u_i}
+ =\overline{(t^2/2-t^4/4)p_i}=-\tfrac14\overline{t^4p_i}.
+\]
+This proves \eqref{eq:marginal} at zero.
+
+For fixed $s>0$ append $q$ copies of the $k$ columns $\sqrt{3s/q}\,I_k$ to $A$ and divide the resulting matrix by $\sqrt{1+3s}$. The rows are orthonormal. Use zero tests on the added coordinates. For all sufficiently large $q$ the maximum new weight is $m/(1+3s)$, and the sum of squared weights is $(\delta+9ks^2/q)/(1+3s)^2$.
+
+Under uniform sampling on the enlarged section, the density of the original coordinates on the cube is proportional to the density at $-Ax$ of the sum corresponding to the added columns before row normalization. Indeed slicing in the new coordinates gives this identity by linear coarea with a constant Jacobian. The coordinates of that sum are independent with individual characteristic function $f(\sqrt{3s/q}\,t)^q$, where $f(t)=\sin(t)/t$ with $f(0)=1$. This tends to $e^{-st^2/2}$ and for $q\ge4$ its absolute value is at most $(1+st^2/4)^{-2}$. To see the bound, use
+$|f(t)|\le(1+t^2/3)^{-1/2}$, which follows on $[-\pi,\pi]$ from $|f(t)|\le e^{-t^2/6}$ and outside from $|f(t)|\le1/|t|$, and monotonicity of $(1+v/q)^q$ for $v\ge0$.
+Fourier inversion therefore gives uniform convergence of the densities for each fixed $k$. After normalization on the original cube the first $N$ coordinates converge in total variation to the law in $\E_s$. Taking the limit in the section estimate proves \eqref{eq:marginal} with the stated dependence on $s$.
+\end{proof}
+
+\begin{corollary}\label{cor:marginal}
+For $m\le m_0$ and $s\ge0$, let $f_{i,s}$ be the density of the i-th coordinate under $\E_s$ relative to uniform probability on $[-1,1]$. Write $D_{i,s}=1-3\E_s x_i^2$. Then
+\begin{align*}
+ &\sum_i\overline{\left| f_{i,s}(t)-1-\tfrac54D_{i,s}(1-3t^2)
+ -\frac{9\rho_i^2}{8(1+3s)^2}
+ \left(t^4-\tfrac67t^2+\tfrac3{35}\right)\right|}
+ \lesssim \frac{\sqrt m\,\delta}{(1+3s)^{5/2}} .
+\end{align*}
+\end{corollary}
+\begin{proof}
+The coordinates are nondegenerate since $\rho_i<1$. The residual inside the absolute value is even and orthogonal to $1,t^2$ under uniform probability. Indeed $\overline{(1-3t^2)^2}=4/5$ and the quartic in parentheses is obtained by subtracting from $t^4$ its orthogonal projection onto the span of $1,t^2$. Pair each residual with an arbitrary smooth even function bounded by one. Subtract the projection onto the same span from each test. This preserves an absolute bound on the suprema and thus on $\mathcal N$. Apply \eqref{eq:marginal} and approximate the sign of each residual in the corresponding finite measure by such smooth bounded tests.
+\end{proof}
+
+\section{From marginals to the first volume correction}\label{sec:integration}
+
+\begin{proof}[Proof of Theorem~\ref{th:volume}]
+Suppose $m\le m_0$. We return to the Gaussian smoothing of
+Section~\ref{sec:volume}. For $s>0$ recall that $\sigma=s+1/3$ and
+$g_i$ is the density of $|x_i|$ on $[0,1]$ under $\E_s$.
+By \eqref{eq:heat-sums},
+\begin{equation}\label{eq:endlinear}
+ k-\sigma J_s=\sum_i\mathcal L(g_i),\qquad
+ \mathcal L(g)=\int_0^1 g(t)\,dt-g(1)+g'(1)/3 .
+\end{equation}
+The functional $\mathcal L$ vanishes on constants and on $t^2$.
+We approximate it by an integral to which Theorem~\ref{th:marginal}
+applies. The length of the interval used for the endpoint terms will
+depend on $s$.
+
+Choose smooth functions $\alpha,\beta$ compactly supported in $(0,1)$
+such that for every polynomial $q$ of degree at most five,
+\[
+ \int_0^1 \alpha(u)q(u)\,du=-q(0),\qquad
+ \int_0^1 \beta(u)q(u)\,du=-q'(0)/3 .
+\]
+Indeed a nonnegative smooth bump supported in $(0,1)$ and positive on
+an interval defines an inner product on these polynomials. Multiply
+the two representing polynomials by the bump. Set
+\[
+ d=\tfrac12\min(1,\sqrt s),\qquad
+ p(t)=1+d^{-1}\alpha((1-|t|)/d)+d^{-2}\beta((1-|t|)/d).
+\]
+For $g\in C^6([0,1])$, Taylor expansion at one gives
+\begin{equation}\label{eq:endapprox}
+ \left|\int_0^1 p(t)g(t)\,dt-\mathcal L(g)\right|
+ \lesssim d^5\sup_{1-d\le t\le1}|g^{(6)}(t)|.
+\end{equation}
+In fact after $t=1-du$ the two corrections are exact on the Taylor
+polynomial, with the factor $-d$ from the derivative canceling the
+minus sign and the factor $d^{-1}$ in the second integral.
+The remainder is bounded by a constant times $(1+d^{-1})d^6$
+times the indicated supremum. In particular
+\[
+ \overline p=\overline{t^2p}=0,\qquad
+ \overline{t^4p}=1/5-1+4/3=8/15 .
+\]
+With $p_i=p$ for every $i$, the norm $\mathcal N$ in
+Theorem~\ref{th:marginal} is $O(1/d)$. Indeed the corrections are
+$O(d^{-2})$ only on two strips of length $d$ where $1-t^2\le2d$,
+and the primitive is bounded by the integral of $|p|$.
+
+We claim that for every $s>0$,
+\begin{equation}\label{eq:sixthlocal}
+ \sup_{1/2\le t\le1}|g_i^{(6)}(t)|\lesssim (\rho_i/s)^3 .
+\end{equation}
+A zero column gives a constant function. Otherwise, separating
+half the Gaussian variance along $a_i$ as in the proof of
+\eqref{eq:slope} gives $g_i=q_i*\varphi_\tau$ on the line, with
+$q_i\ge0$ and $\varphi_\tau$ the centered Gaussian density of
+variance $\tau=s/(2\rho_i)$. The normalization by $p_s(0)$ is
+included in $q_i$. Since
+$|\varphi_\tau^{(6)}|\lesssim \tau^{-3}\varphi_{2\tau}$ by scaling
+and Gaussian decay, it suffices to bound $(g_i*\varphi_\tau)(t)$.
+For $|u|\ge1/4$ use $g_i(u)\le4$ by monotonicity and normalization.
+For $|u|<1/4$ the mass of $g_i$ is at most two and
+$\varphi_\tau(t-u)$ is uniformly bounded since $|t-u|\ge1/4$.
+This proves \eqref{eq:sixthlocal} even when $\rho_i>s$.
+
+Sum \eqref{eq:endapprox} over the profiles. In view of
+\eqref{eq:endlinear}, \eqref{eq:sixthlocal} and
+$\sum_i\rho_i^3\le m\delta$, we obtain
+\[
+ k-\sigma J_s=\E_s\sum_i p(x_i)+O(d^5m\delta/s^3).
+\]
+The main term on the right of \eqref{eq:marginal} for these tests is
+$9\delta(8/15)/(8(1+3s)^2)=\delta/(15\sigma^2)$.
+Since $\sigma\ge1/3$, it follows that
+\[
+ \left|J_s-\frac{k}{\sigma}+\frac{\delta}{15\sigma^3}\right|
+ \lesssim \delta\left(\frac{\sqrt m}{d\sigma^3}
+                      +\frac{m d^5}{s^3\sigma}\right).
+\]
+This is $O(\sqrt m\,\delta/\sqrt s)$ for $s\le1$ and
+$O(\sqrt m\,\delta/s^3)$ for $s\ge1$. Integration in
+\eqref{eq:heat} gives the theorem since
+$\int_0^\infty ds/(15\sigma^3)=3/10$.
+\end{proof}
+
+\section{The determinant of the section covariance}\label{sec:determinant}
+
+We work with $m\le m_0<1/2$, allowing constants to depend only on $m_0$. In this section the letters $J$, $V$ and $d$ get new meanings.
+Write $\Pi=\Id-P_0$ for the projection onto $H$.
+The principal term of $3C-\Pi$ on $H$ will be the compression of
+$\frac35 L_0$. The square of this term produces the determinant correction.
+We also record the following upper bound. It is a separate estimate, whose
+proof does not use Theorem~\ref{th:volume}.
+
+\begin{proposition}\label{prop:remove}
+If $m\le m_0<1/2$, then
+\[
+ G(K)\le k\log(6/\pi)+D-k+O_{m_0}(\delta).
+\]
+\end{proposition}
+
+\subsection{Fourth moment of the Gram matrix}
+
+Write $x=X$ inside expectations. Put
+\[
+ \varepsilon_i=w_i^2 l_i-2r_i x_i,\qquad r=BLx,\qquad V=U-\tfrac23\Id .
+\]
+Thus $\E\sum_i\varepsilon_i^2\lesssim\delta$ by Lemma~\ref{lem:inverse} and
+$\E|r|^2\le\mathcal M$. Applying \eqref{eq:div} to $B e_i x_i g$
+with $e_i$ the coordinate vector and $g$ a polynomial gives
+\begin{equation}\label{eq:det-test}
+ \E[(1-3x_i^2)g]=\E[\varepsilon_ig]-\E[x_i(B\nabla g)_i].
+\end{equation}
+The cutoff is removed as for \eqref{eq:linear}. All such polynomials
+and their derivatives are bounded on the cube in each fixed dimension.
+
+We claim
+\begin{equation}\label{eq:det-four}
+ \E\tr V^2\lesssim\delta,\qquad
+ \E\tr V^4\lesssim m\delta .
+\end{equation}
+The first bound follows from $U\preceq\Id$ and
+$\tr V^2\le(4/9)\tr[U(T-\tfrac32\Id)^2]$.
+For the second use $g_i=a_i^\top V^3 a_i$ as $g$ in \eqref{eq:det-test}
+and sum over $i$. The left side is $3\E\tr V^4$. The first sum
+on the right has absolute value at most
+\[
+ C_{m_0}\sqrt{\delta m\,\E\tr V^4},
+ \qquad \sum_i g_i^2\le m\tr V^6\le m\tr V^4 .
+\]
+To bound the differentiated sum, put $P_j=A^\top V^j A$ for $j=0,1,2$,
+so $P_0$ agrees with the previous notation. Since
+$\partial_j V=-2x_j a_j a_j^\top$, this sum including its minus sign is
+\[
+ 2\sum_{p+q=2,\ p,q\ge0}\E[x^\top(B\circ P_p\circ P_q)x].
+\]
+For $(p,q)=(0,2),(2,0)$ the matrix is between zero and
+$\Id\circ P_0\circ P_2$ in positive semidefinite order.
+For $(1,1)$ use
+\[
+ -P_0\circ P_2\preceq P_1\circ P_1\preceq P_0\circ P_2 .
+\]
+Indeed for any real vector $v$, writing $Z=A\diag(v)A^\top$,
+the two quadratic forms for $P_1\circ P_1$ and $P_0\circ P_2$ are
+$\tr(VZVZ)$ and $\tr(V^2 Z^2)$, respectively.
+Use Cauchy--Schwarz on $VZ$ and its transpose. Taking the entrywise
+product with $B$ preserves both inequalities. As $|x_i|\le1$, each
+term before expectation is bounded in absolute value by
+$\sum_i\rho_i (P_2)_{ii}\le m\tr V^2$. This proves
+\eqref{eq:det-four} by absorption.
+
+\subsection{Compressing the normal correction}
+
+Put $M=\E WPW$ and $M_0=\E WP_0 W$. We show
+\begin{equation}\label{eq:det-M}
+ \hs{\Pi(M-\tfrac{2}{15}L_0)\Pi}^2\lesssim m\delta .
+\end{equation}
+For a fixed $v\in H$, put $z=AWv=A(W-\tfrac23\Id)v$.
+Take $g_i=v_i a_i^\top z$ in \eqref{eq:det-test}. Summing gives
+\[
+ 3\E |z|^2=\E[z^\top A\diag(\varepsilon_i)v]
+ +2\E[v^\top\diag(x)(B\circ P_0)\diag(x)v].
+\]
+Since $0\preceq B\circ P_0\preceq L_0$, it follows by Cauchy--Schwarz that
+\begin{equation}\label{eq:det-AW}
+ v^\top M_0 v\lesssim m|v|^2+v^\top F v,\quad
+ F=\E[\diag(\varepsilon_i)P_0\diag(\varepsilon_i)]\succeq0,\quad
+ \tr F=\sum_i\rho_i\E\varepsilon_i^2\lesssim m\delta .
+\end{equation}
+
+Split $T-\tfrac32\Id$ on the eigenspaces of $U$ below $1/3$ and on
+the complementary subspace. The expected dimension of the first
+subspace is $O(m\delta)$ by \eqref{eq:det-four}.
+Its contribution to $M-\tfrac32 M_0$ is positive semidefinite with
+trace $O(m\delta)$ and operator norm at most one, since
+$WA^\top T AW=WPW\preceq\Id$. Thus its squared Frobenius norm
+is $O(m\delta)$. Denote the second part of $T-\tfrac32\Id$ by $J$.
+Then $\norm J_{\op}\le 3/2$ and $\E\tr J^2\lesssim\delta$ by
+Lemma~\ref{lem:inverse}. For any orthonormal basis of $H$ we have
+\[
+ \sum_v\big(\E\langle AWv,JAWv\rangle\big)^2
+ \le \sum_v(v^\top M_0 v)\E |JAWv|^2\lesssim m\delta .
+\]
+Indeed the last expectations are uniformly bounded and their sum
+is at most $\E\tr J^2$. Apply \eqref{eq:det-AW}.
+Choosing an eigenbasis of the compression of $\E WA^\top JAW$ proves
+$\hs{\Pi(M-\tfrac32M_0)\Pi}^2\lesssim m\delta$.
+
+It remains to approximate $M_0$. Write $w=(w_i)_i$.
+The identity
+\[
+ M_0=(\E W)P_0(\E W)+P_0\circ\Cov(w)
+\]
+has a first term whose compression to $H$ has trace at most
+$\tr(Q P_0 Q)/9\lesssim m\delta$, since $\E W=\tfrac23\Id+Q/3$.
+Its operator norm is at most one.
+For $i\ne j$, testing \eqref{eq:det-test} with $g=w_j-\E w_j$ gives
+\[
+ 3\Cov(w_i,w_j)=\E[\varepsilon_i(w_j-\E w_j)]+2\E[x_i x_j B_{ij}].
+\]
+After entrywise multiplication by $P_0$ the first term has sum of
+squares $O(m\delta)$ since $|w_j-\E w_j|\le1$ and
+$\sum_j(P_0)_{ij}^2=\rho_i$. For the second use $B_{ij}=-(WPW)_{ij}$
+off the diagonal. We have
+\[
+ \sum_{ij}(P_0)_{ij}^2\E (WPW)_{ij}^2
+ \le m\sum_i \rho_i\E (WPW)_{ii}
+ \le m\sqrt{\delta\mathcal M}.
+\]
+Here $(P_0)_{ij}^2\le m\rho_i$, $(WPW)^2\preceq WPW$, and
+$\sum_i(\E w_i^2 l_i)^2\le\mathcal M$.
+Finally $\Var(w_i)=4/45+O(D_i)$ by the uniform mixture argument
+in Section~\ref{sec:inertia}. The sum of squared diagonal errors is at
+most a constant times $m^2\hs Q^2$. Multiplication by $3/2$
+gives \eqref{eq:det-M}.
+
+\subsection{The spectrum except for small eigenvalues}
+
+We first show
+\begin{equation}\label{eq:det-r}
+ \E|r-\tfrac32 L_0 W x|^2\lesssim m\delta,\qquad
+ \hs{Q-\tfrac25 L_0}^2\lesssim m\delta .
+\end{equation}
+Use $r=WLx-WPWLx$ and
+\eqref{eq:smallmixed}, since $|WPWLx|\le|SLx|$ by
+$S^{\mathsf T}S=WPW\preceq\Id$.
+For the second estimate, $\E \varepsilon_i=D_i$ by \eqref{eq:det-test}.
+Replacing $l_i$ by $3\rho_i/2$ in $\E w_i^2 l_i$ costs
+$O(m\delta)$ in sum of squares by the proof of
+Lemma~\ref{lem:inverse}. The first estimate of \eqref{eq:det-r}
+handles the term involving $r_i$. Thus it suffices to use
+\[
+ \tfrac32\rho_i\E[w_i^2-2w_i x_i^2]
+ =\tfrac25\rho_i+O(\rho_i D_i).
+\]
+This again follows by mixtures of uniforms and
+$\sum_i\rho_i^2D_i^2\le m^2\hs Q^2$.
+
+To estimate the matrix $\E r x^\top$, test \eqref{eq:div} with
+$B e_i w_i x_j$. Differentiation of $w_i$ gives the term
+$-2x_i(w_i-w_i^2l_i)x_j$, and we get
+\[
+ 4\E W x x^\top
+ =\E WB+2\E[(Wr+W^2Lx)x^\top].
+\]
+The same cutoff as for \eqref{eq:linear} applies. Put
+$b=r-\tfrac32 L_0 W x+\tfrac34 L_0(Wr+W^2Lx)$.
+We obtain
+\begin{equation}\label{eq:det-r-matrix}
+ \E r x^\top=\tfrac38 L_0\E WB+\E b x^\top,\qquad
+ \E|b|^2\lesssim m\delta.
+\end{equation}
+Indeed $\E|W^2Lx|^2\le\mathcal M$. Furthermore
+\[
+ \hs{L_0(\E WB-\tfrac8{15}\Id)}^2\lesssim m\delta .
+\]
+For the diagonal part $\E W^2$ use $\E w_i^2=8/15+O(D_i)$.
+For $W^2PW$ the estimate on off-diagonal entries gives
+\[
+ \E\hs{L_0 W^2PW}^2\le\sum_i\rho_i^2\E w_i^2 l_i
+ \le m\sqrt{\delta\mathcal M}.
+\]
+
+Take a unit eigenvector $v$ of $C$ in $H$ with eigenvalue $\lambda>1$.
+By \eqref{eq:linear} and \eqref{eq:det-r-matrix}, for $m\le m_0<1/2$,
+\[
+ 2\lambda\le 1+3m/4+2\sqrt{\lambda\,\E(v^\top b)^2}.
+\]
+As $2-1-3m/4>1/2$, this gives $\lambda\le16\E(v^\top b)^2$.
+Let $P_-$ be the orthogonal projection onto the eigenspaces in $H$
+with $\lambda\le1$. Then $\hs{\E b x^\top P_-}^2\le\E|b|^2$ by
+Bessel's inequality in $L^2$ applied to the normalized linear forms
+in an eigenbasis. Thus
+\begin{equation}\label{eq:det-low}
+ \sum_{\lambda>1}\lambda\lesssim m\delta,\qquad
+ \hs{P_-(3C-\Id-\tfrac35 L_0)P_-}^2\lesssim m\delta .
+\end{equation}
+For the latter, multiply \eqref{eq:linear} by $3/2$ and compress.
+By \eqref{eq:det-r} and \eqref{eq:det-M}, $Q/2$ and $-3M/2$ cancel
+to the desired accuracy. Equation~\eqref{eq:det-r-matrix} supplies
+the term $(3/5)L_0$.
+
+Let $E\subset H$ be the span of the eigenvectors with $\lambda<1/6$.
+Then $d=\dim E\lesssim m\delta$ by \eqref{eq:det-low} and $L_0\succeq0$.
+For the remaining eigenvalues the total Taylor error
+\[
+ \mathcal R=\sum_{\lambda\ge1/6}\big(3\lambda-1-\log(3\lambda)\big)
+\]
+obeys
+\begin{equation}\label{eq:det-rem}
+ \mathcal R=.18\delta+O_{m_0}(\sqrt m\,\delta).
+\end{equation}
+Indeed, let $P_{\rm mid}$ denote projection onto the eigenvectors in
+$H$ with $1/6\le\lambda\le1$. The complementary projection is $P_0$
+plus an orthogonal projection of rank $O_{m_0}(m\delta)$ by
+\eqref{eq:det-low}. Consequently
+\begin{align*}
+ 0\le\delta-\hs{P_{\rm mid}L_0P_{\rm mid}}^2
+ &\le 2\tr((\Id-P_{\rm mid})L_0^2)\\
+ &\le 2\sum_i\rho_i^3+O_{m_0}(m^3\delta)
+ \lesssim m\delta .
+\end{align*}
+Here we used $\tr(P_0 L_0^2)=\sum_i\rho_i^3$ for the normal
+directions and $\norm{L_0}_{\op}=m$ on the other omitted directions.
+Squaring the approximation in \eqref{eq:det-low} on the middle
+subspace gives
+\[
+ \sum_{1/6\le\lambda\le1}(3\lambda-1)^2
+ =.36\delta+O_{m_0}(\sqrt m\,\delta)
+\]
+by Cauchy--Schwarz. The cubic error on this interval is
+$O_{m_0}(m\delta)$. To see this, in the eigenbasis write
+$3\lambda-1=(3/5)v^\top L_0 v+e_v$ for each unit eigenvector $v$.
+The first terms are at most $m$ with sum of squares at most $\delta$,
+while the errors are bounded with sum of squares $O_{m_0}(m\delta)$.
+The eigenvalues above one cost at most $3\sum_{\lambda>1}\lambda
+\lesssim m\delta$ by \eqref{eq:det-low}. This proves \eqref{eq:det-rem}.
+
+\subsection{Removal of the smallest eigenvalues}
+
+Let $K'=K\cap E^\perp$ and put $C_E$ equal to the compression of $C$
+to $E$. By symmetry and log concavity the density of the projection
+of $X$ onto $E$ has its maximum $|K'|/|K|$ at zero. Comparing
+the lower entropy bound by minus the log maximum with the upper
+bound by Gaussian entropy gives
+\begin{equation}\label{eq:det-entropy}
+ -\log\det(3C_E)\le 2\log(|K'|/|K|)+d\log(2\pi e/3).
+\end{equation}
+In dimension zero use the determinant and volume conventions equal
+to one. Define $V_{K'}=2\log(|K'|/2^{n-d})-(k+d)\log(6/\pi)$,
+as in Proposition~\ref{prop:volume}. It follows that
+\begin{equation}\label{eq:det-missing}
+ 0\le\sum_{\lambda<1/6}(3\lambda-1-\log(3\lambda))
+ \le V_{K'}-V_K+d/2.
+\end{equation}
+
+Indeed $V_{K'}-V_K=2\log(|K'|/|K|)+d\log(2\pi/3)$. Hence the sum is at most $V_{K'}-V_K+3\tr C_E$, and $3\tr C_E\le d/2$.
+
+We record how the upper volume bound behaves under removal of $E$.
+The new normal weights are $\rho_i+\tau_i$ with
+$\tau_i=|\operatorname{proj}_E e_i|^2$ and $\sum_i\tau_i=d$.
+Delete any coordinate of current normal weight $\omega>.02$.
+The deletion map on the current subspace is injective with volume
+Jacobian $\sqrt{\omega}$. Indeed its Gram matrix on the subspace is
+the identity minus the outer square of the projected coordinate
+vector. The image of the section lies in the cube section by the
+projected subspace. The codimension decreases by one and the
+remaining normal weights can only decrease, since the new normal
+space embeds in the former by inserting zero at the deleted coordinate.
+
+Let $\nu$ be the number of deletions and $\rho_i'$ the resulting weights,
+extended by zeros. We have
+\[
+ \nu\le10^6\sum_i\rho_i^3+100d\lesssim m\delta
+\]
+by counting separately the indices with $\rho_i>.01$ or $\tau_i>.01$.
+When $m\le .01$ only the second count is needed.
+Further, $\sum_i|\rho_i'-\rho_i|\le d+\nu$ by comparison with
+$\rho_i+\tau_i$, since each deletion reduces the sum by one.
+As all weights lie in $[0,1]$, it follows that
+\[
+ \sum_i(\rho_i')^2=\delta+O_{m_0}(m\delta),\qquad
+ \sum_i(\rho_i')^3\lesssim m\delta .
+\]
+The volume cost of the deletions is at most a factor $10^\nu$
+and the final codimension is $k+d-\nu$. Applying the upper bound
+of Proposition~\ref{prop:volume} to the resulting section gives
+\begin{equation}\label{eq:det-deletion}
+ V_{K'}\le -.30\delta+O_{m_0}(m\delta).
+\end{equation}
+This includes final codimension zero, where the resulting section is
+the full cube and the volume correction is zero.
+
+\begin{proof}[Proof of Proposition~\ref{prop:remove}]
+Use \eqref{eq:det-missing}, $d\lesssim m\delta$ and
+$\mathcal R\lesssim\delta$. Since $\sum_{\lambda\text{ on }H}(1-3\lambda)=D-k$,
+the term $V_K$ in the gap cancels and \eqref{eq:det-deletion}
+proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:det}]
+By Theorem~\ref{th:volume},
+$V_K=-.30\delta+O(\sqrt m\,\delta)$.
+Equations \eqref{eq:det-deletion} and \eqref{eq:det-missing}
+therefore bound the omitted Taylor error by $O(\sqrt m\,\delta)$.
+Adding \eqref{eq:det-rem} yields
+\[
+ -\log\det_H(3C)=D-k+.18\delta+O(\sqrt m\,\delta).\qedhere
+\]
+\end{proof}
+
+\section{Sections with a few large normal weights}\label{sec:exceptional}
+
+\begin{proof}[Proof of Theorem~\ref{th:exceptional}]
+Set $c_*=\log(6/\pi)-.6$, $a=2/(1-\sqrt{2m})$ and
+$t=\sqrt{\delta/k}$. By \eqref{eq:gap}, Proposition~\ref{prop:volume}
+and \eqref{eq:exceptionalD},
+\[
+ G(K)/k\ge c_*-(2.25+3.8a)t-.9a^2 t^2 .
+\]
+When $m\le1/4$ and $\delta/k\le2\cdot10^{-6}$ we have
+$a<6.83$ and $t\le .001415$. Thus $G(K)>k/500$ since $c_*>.046$.
+The two-sided estimate follows from Corollary~\ref{cor:gap}, since $\delta/k=t^2$ and $\sqrt m\le1$.
+\end{proof}
+
+The restriction $m_0<1/2$ enters the inverse estimate. Even the
+single equation $x_1=x_2$ gives an inverse with infinite expectation.
+The common coordinate is uniform on $[-1,1]$ and the inverse is
+$1/(1-x_1^2)$.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{Ball} K. Ball, \emph{Volumes of sections of cubes and related problems}, Geometric Aspects of Functional Analysis (1987--88), Lecture Notes in Math. 1376, Springer, 1989, 251--260.
+\bibitem{BFG} F. \'A. Bartha, F. Fodor and B. Gonz\'alez Merino, \emph{Central diagonal sections of the $n$-cube}, Int. Math. Res. Not. IMRN \textbf{2021}, no. 4, 2861--2881, \href{https://arxiv.org/abs/2005.08292}{arXiv:2005.08292}.
+\bibitem{BBL} D. Borwein, J. M. Borwein and I. E. Leonard, \emph{$L_p$ norms and the sinc function}, Amer. Math. Monthly \textbf{117} (2010), no. 6, 528--539.
+\bibitem{BCCT} J. Bennett, A. Carbery, M. Christ and T. Tao, \emph{The Brascamp--Lieb inequalities: finiteness, structure and extremals}, Geom. Funct. Anal. \textbf{17} (2008), no. 5, 1343--1415, \href{https://arxiv.org/abs/math/0505065}{arXiv:math/0505065}.
+\bibitem{FMS} M. Fradelizi and F. Mar\'in Sola, \emph{Entropy, slicing problem and functional Mahler's conjecture}, Indiana Univ. Math. J. \textbf{75} (2026), no. 3, 825--843, \href{https://arxiv.org/abs/2406.07406}{arXiv:2406.07406}.
+\bibitem{Goel} D. Goel, \emph{The Sharp Slicing Conjecture for Symmetric Convex Bodies and Its Entropy Form Stand or Fall Together, Equality Cases Included}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25664165}{doi:10.5281/zenodo.25664165}.
+\bibitem{Karasev} R. Karasev, \emph{Rogers's proof of Vaaler's theorem}, Discrete Math. \textbf{349} (2026), no. 8, 115088, \href{https://arxiv.org/abs/2505.16247}{arXiv:2505.16247}.
+\bibitem{KOS} R. Kerman, R. Ol'hava and S. Spektor, \emph{An asymptotically sharp form of Ball's integral inequality}, Proc. Amer. Math. Soc. \textbf{143} (2015), no. 9, 3839--3846, \href{https://arxiv.org/abs/1708.08099}{arXiv:1708.08099}.
+\bibitem{Vaaler} J. D. Vaaler, \emph{A geometric inequality with applications to linear forms}, Pacific J. Math. \textbf{83} (1979), no. 2, 543--553.
+\end{thebibliography}
+\end{document}
