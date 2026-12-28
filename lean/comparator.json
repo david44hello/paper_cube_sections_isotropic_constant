@@ -1,0 +1,19 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "CubeSections.Main.slicing",
+    "CubeSections.Main.volume",
+    "CubeSections.Main.inertia",
+    "CubeSections.Main.determinant",
+    "CubeSections.Main.gap",
+    "CubeSections.Main.exceptional_weights",
+    "CubeSections.Main.marginals"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

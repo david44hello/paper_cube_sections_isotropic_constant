@@ -1,0 +1,23 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Theorem 1.1	Section 1	CubeSections.Main.slicing	PROVED	Strict gap G = 2n log(1/(√12 L)) > k/500 for m ≤ 0.006, the exponential bound on the isotropic constant, and sharpness of the cube bound along equal-weight hyperplanes.	yes
+Theorem 1.2	Section 1	CubeSections.Main.volume	PROVED	For 0 < m₀ < 1/2 and m ≤ m₀, 2 log(vol(K)/2ⁿ) = k log(6/π) − 3δ/10 + O(√m δ) uniformly.	yes
+Theorem 1.3	Section 1	CubeSections.Main.inertia	PROVED	For 0 < m₀ < 1/2 and m ≤ m₀, D = N−3 tr C = 2k/5 + 18δ/175 + O(√m δ) uniformly for the intrinsic covariance C.	yes
+Theorem 1.4	Section 1	CubeSections.Main.determinant	PROVED	For 0 < m₀ < 1/2 and m ≤ m₀, −log det(3C) = D−k + 9δ/50 + O(√m δ) uniformly for intrinsic covariance C and D = N−3 tr C.	yes
+Corollary 1.5	Section 1	CubeSections.Main.gap	PROVED	For 0 < m₀ < 1/2 and m ≤ m₀, G = 2n log(1/(√12 L)) = k(log(6/π)−3/5) − 3δ/175 + O(√m δ) uniformly. For each such m₀ the isotropic identity holds for every section.	yes
+Theorem 1.6	Section 1	CubeSections.Main.exceptional_weights	PROVED	For 0 < m₀ < 1/2 and m ≤ m₀, two-sided O(δ/k) estimate about log(6/π)−3/5 for G/k and explicit lower bound, where G = 2n log(1/(√12 L)). For each such m₀ the strict gap holds for m ≤ 1/4 and δ/k ≤ 2·10⁻⁶ without requiring m ≤ m₀.	yes
+Theorem 1.7	Section 1	CubeSections.Main.marginals	PROVED	For 0 < m₀ < 1/2, m ≤ m₀ and s ≥ 0, weighted quartic estimate for smooth even tests with zero uniform zeroth and second moments. Includes Corollary 6.1 on marginal densities.	yes
+Corollary 6.1	Section 6	CubeSections.Main.marginals	PROVED	Existence and summed L¹ estimate for 0 < m₀ < 1/2, m ≤ m₀ and s ≥ 0. The second conjunct uses CubeSections.density_expansion.	yes
+Equal weights	Section 1	CubeSections.Examples.exists_equal_of_orthogonal	PROVED	For any k ≥ 1 and r ≥ 2 orthonormal bases in dimension k, concatenation scaled by 1/√r gives all squared normal projections ρᵢ = 1/r, m = max ρᵢ = 1/r and δ = ∑ ρᵢ² = k/r.	no
+Proposition 2.1	Section 2	CubeSections.Section.volume_general	PROVED	General lower bound −9√(kδ)/4 for 2 log(vol(K)/2ⁿ) − k log(6/π).	no
+Proposition 2.1 (small weights)	Section 2	CubeSections.Section.volume_small	PROVED	2 log(vol(K)/2ⁿ) − k log(6/π) > −0.024k for m ≤ 0.006.	no
+Proposition 2.1 (upper bound)	Section 2	CubeSections.Section.volume_upper	PROVED	2 log(vol(K)/2ⁿ) − k log(6/π) ≤ −0.3δ + 0.264∑ ρᵢ³ for m ≤ 0.02. Apply BL.geometric.	no
+Proposition 3.1	Section 3	CubeSections.Section.inverse_trace	PROVED	Both inverse trace estimates for m < 1/2.	no
+Proposition 3.1 (identity)	Section 3	CubeSections.Section.inertia_identity	PROVED	For m < 1/2 the mixed term enters with coefficient +2.	no
+Proposition 3.1 (error)	Section 3	CubeSections.Section.diagonal_bound	PROVED	Diagonal error bounded by 0.9 times the weighted quantity M for m < 1/2.	no
+Lemma 4.1	Section 4	CubeSections.Energy.general	PROVED	Energy ≤ 3.6k for m ≤ 1/2 and odd measurable coordinate contractions. Apply BL.geometric and Vaaler.lower.	no
+Lemma 4.1 (small weights)	Section 4	CubeSections.Energy.sharp	PROVED	Energy ≤ 0.30k for m ≤ 0.006 and D < 0.4k for the same contractions. Apply BL.geometric.	no
+Lemma 5.1	Section 5	CubeSections.Section.inverse_weight	PROVED	All three inverse-weight estimates for m < 1/2.	no
+Lemma 5.1 (deviation)	Section 5	CubeSections.Section.inertia_deviation	PROVED	Explicit inertia error for m < 1/2. Apply BL.geometric and Vaaler.lower.	no
+Proposition 8.1	Section 8	CubeSections.removal_bound	PROVED	For 0 < m₀ < 1/2 and m ≤ m₀ the upper bound with uniform O(δ) follows from the expansions. Apply BL.geometric.	no
+Geometric Brascamp–Lieb	Section 4	CubeSections.BL.geometric	PROVED	Rank-one form for positive weights, unit directions resolving the identity and nonnegative measurable integrable factors.	no
+Vaaler’s inequality	Section 4	CubeSections.Vaaler.lower	PROVED	Intrinsic volume at least 2^(N−k) for all central sections of [−1,1]ᴺ with 1 ≤ k < N.	no
