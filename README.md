@@ -1,9 +1,9 @@
 # Central Cube Sections Nearly Parallel to Every Edge Satisfy the Sharp Slicing Conjecture Strictly in Every Positive Codimension
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-26)  
+**Version:** `v2` (2026-12-28)  
 **Permanent record:** https://mathpreprints.org/VCCXL.RXPQC  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25670512  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25703746  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25670511
 
 ## Abstract
@@ -24,12 +24,14 @@ Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_cube_s
 
 ## Contents
 
-- `paper/cube_sections_isotropic_constant_v1.pdf`: the paper (v1, 18 pages).
-- `paper/cube_sections_isotropic_constant_v1.tex`: its LaTeX source.
+- `paper/cube_sections_isotropic_constant_v2.pdf`: the paper (v2, 18 pages).
+- `paper/cube_sections_isotropic_constant_v2.tex`: its LaTeX source.
 - `lean/`: the Lean 4 formalization.
 - `LICENSE`: rights notice for the Lean files and documentation.
 - `NOTICE`: attribution and Apache License 2.0 notice for the adapted Prékopa–Leindler proof in `lean/CubeSections/Prekopa.lean`.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
