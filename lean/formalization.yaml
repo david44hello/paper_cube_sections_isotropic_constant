@@ -1,0 +1,130 @@
+version: v0.4
+project:
+  name: "Strict slicing and uniform expansions for central cube sections with small normal projections"
+  description: >-
+    Let K be a central section of [-1,1]^N with 1 ≤ k < N orthonormal normal vectors
+    and dimension n = N−k. Let m be the largest squared projection of a coordinate
+    unit vector onto the normal space and δ the sum of the squares of these weights.
+    Theorem 1.1 gives G = 2n log(1/(√12 L)) > k/500 for m ≤ 0.006, where L is
+    the isotropic constant. Equal-weight hyperplanes show sharpness of the cube
+    bound on L. For 0 < m₀ < 1/2 and m ≤ m₀, Theorems 1.2, 1.3 and 1.4 give
+    uniform volume, inertia and covariance determinant expansions. Corollary 1.5 gives
+    G = k(log(6/π)−3/5) − 3δ/175 + O(√m δ). Theorem 1.6 bounds G/k on both
+    sides, gives an explicit lower bound, and gives G > k/500 when m ≤ 1/4
+    and δ/k ≤ 2·10⁻⁶. For every s ≥ 0 in the same m ≤ m₀ regime, Theorem 1.7
+    gives a weighted quartic expansion for smooth even coordinate tests with
+    vanishing uniform zeroth and second moments. Corollary 6.1 gives a summed
+    L¹ remainder estimate for the marginal densities.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.MG, math.FA]
+  msc2020: [52A23, 52A38, 52A40, 60E15]
+sources:
+- title: "Central Cube Sections Nearly Parallel to Every Edge Satisfy the Sharp Slicing Conjecture Strictly in Every Positive Codimension"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25670511"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25670511
+  relationship: formalizes
+  note: "The concept DOI covers all versions. The statements follow version 1, DOI 10.5281/zenodo.25670512."
+related_formalizations:
+- id: https://github.com/david44hello/paper_doped-hubbard-magnetic-coexistence-hole-binding/commit/1092dd9b4a9f444401cdff071add54646691b6ec
+  relationship: builds-on
+  note: >-
+    The proof of Prékopa–Leindler in HubbardCoexistence is adapted to obtain
+    the log-concavity estimates for the section and Gaussian integrals.
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: "Strict slicing and uniform expansions for central cube sections with small normal projections"
+  abstract: >-
+    For proper central sections of the cube with 1 ≤ k < N and maximum
+    squared normal projection m ≤ 0.006, the isotropic constant is strictly
+    below 1/√12 with logarithmic gap greater than k/500. Uniform expansions
+    for m ≤ m₀ < 1/2 with m₀ positive allow unequal projections and growing
+    codimension. The proof includes quantitative bounds for exceptional weights,
+    marginal estimates at all nonnegative smoothing times and sharpness examples.
+status:
+  scope: >-
+    Seven declarations cover Theorems 1.1–1.4, Corollary 1.5 and Theorems
+    1.6–1.7 of version 1, including the equal-weight sharpness example with
+    Theorem 1.1 and the density conclusion of Corollary 6.1 with Theorem 1.7.
+    No external theorems or numerical checks are assumed. Supporting estimates
+    are proved in the library. Propositions 2.1, 3.1 and 8.1, Lemmas 4.1 and 5.1,
+    the trace inequality in (1.1), the example with arbitrary bases and the
+    limit as N = r+167 grows for every equal-weight hyperplane family are outside
+    the comparison. The comparison includes one sharpness family. It excludes
+    the historical discussion, the angle interpretation, the general symmetric
+    slicing conjecture and its equivalence with the claim for all cube sections.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Each section carries a choice of orthonormal coordinates on the kernel.
+    These exist for every allowed matrix. The logarithmic gap is defined via
+    volume and determinant and proved equal to 2n log(1/(√12 L)).
+    Absolute error inequalities quantify
+    the uniform constants. Continuous test integrals specify the marginal laws
+    relative to uniform probability on [-1,1]. The library proves rank-one
+    geometric Brascamp–Lieb and Vaaler’s bound as part of the argument.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: CubeSections.Main
+  statements:
+  - source: "Theorem 1.1. Strict gap G = 2n log(1/(√12 L)) > k/500 for m ≤ 0.006, the exponential bound on the isotropic constant, and sharpness of the cube bound along equal-weight hyperplanes."
+    lean: CubeSections.Main.slicing
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2. For 0 < m₀ < 1/2 and m ≤ m₀, 2 log(vol(K)/2ⁿ) = k log(6/π) − 3δ/10 + O(√m δ) uniformly."
+    lean: CubeSections.Main.volume
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3. For 0 < m₀ < 1/2 and m ≤ m₀, D = N−3 tr C = 2k/5 + 18δ/175 + O(√m δ) uniformly for the intrinsic covariance C."
+    lean: CubeSections.Main.inertia
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.4. For 0 < m₀ < 1/2 and m ≤ m₀, −log det(3C) = D−k + 9δ/50 + O(√m δ) uniformly for intrinsic covariance C and D = N−3 tr C."
+    lean: CubeSections.Main.determinant
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.5. For 0 < m₀ < 1/2 and m ≤ m₀, G = 2n log(1/(√12 L)) = k(log(6/π)−3/5) − 3δ/175 + O(√m δ) uniformly. For each such m₀ the isotropic identity holds for every section."
+    lean: CubeSections.Main.gap
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.6. For 0 < m₀ < 1/2 and m ≤ m₀, two-sided O(δ/k) estimate about log(6/π)−3/5 for G/k and explicit lower bound, where G = 2n log(1/(√12 L)). For each such m₀ the strict gap holds for m ≤ 1/4 and δ/k ≤ 2·10⁻⁶ without requiring m ≤ m₀."
+    lean: CubeSections.Main.exceptional_weights
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.7. For 0 < m₀ < 1/2, m ≤ m₀ and s ≥ 0, weighted quartic estimate for smooth even tests with zero uniform zeroth and second moments. Includes Corollary 6.1 on marginal densities."
+    lean: CubeSections.Main.marginals
+    module: RegistryChallenge
+    status: proved

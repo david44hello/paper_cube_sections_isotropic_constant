@@ -1,0 +1,11 @@
+Earlier work included in the Lean proof
+
+lean/CubeSections/Prekopa.lean
+Copyright (C) Dave Goel 2026--now.
+Source: lean/HubbardCoexistence/Phys/FaberKrahn/BrunnMinkowski.lean
+https://github.com/david44hello/paper_doped-hubbard-magnetic-coexistence-hole-binding/commit/1092dd9b4a9f444401cdff071add54646691b6ec
+Apache License 2.0, reproduced in licenses/Apache-2.0.txt.
+
+The adaptation includes the proof of the Euclidean Prékopa–Leindler
+inequality. It changes the namespace, imports and visibility, and omits
+the subsequent application to the volume of neighborhoods.
